@@ -1,0 +1,56 @@
+{
+  "name": "dsh-project-rules",
+  "version": "0.1.0",
+  "description": "One standing system prompt per project, editable from any session for every session of the project or only the current one.",
+  "type": "module",
+  "license": "MIT",
+  "author": "李明才 <loeno@sina.com> (https://github.com/lmc857)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lmc857/dsh-project-rules.git"
+  },
+  "homepage": "https://github.com/lmc857/dsh-project-rules#readme",
+  "bugs": {
+    "url": "https://github.com/lmc857/dsh-project-rules/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "system-prompt",
+    "project-rules"
+  ],
+  "engines": {
+    "dsh": "^0.2.2-rc.5",
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+- insert:
+    - id: project-prompt
+      name: 'dsh-project-rules'
+      config:
+        maxChars: 12000

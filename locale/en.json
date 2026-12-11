@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Project prompt",
+    "description": "Keeps one standing system prompt per project: serial ports, device IPs, debug steps, build commands. Every session in the project starts with it in context. Open the document icon in the session header to edit it — saved for all sessions or for the current session only — or ask the agent to change it in conversation."
+  }
+}
