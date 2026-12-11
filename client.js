@@ -410,6 +410,16 @@ window.__ModuleLoader__.load({
       .dpp-entry:hover { background: var(--dsw-alias-bg-layer-2, rgba(0, 0, 0, 0.05)); color: var(--dsw-alias-label-primary, #1f2329); }
       .dpp-entry[data-open="true"] { background: var(--dsw-alias-bg-layer-2, rgba(0, 0, 0, 0.07)); color: var(--dsw-alias-brand-primary, #2f6fed); }
       .dpp-entry:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary, #2f6fed); outline-offset: 1px; }
+      .dpp-hero-entry {
+        display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+        border: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.16)); border-radius: 14px;
+        background: var(--dsw-alias-bg-layer-1, #ffffff);
+        color: var(--dsw-alias-label-secondary, #646a73); cursor: pointer;
+        font: inherit; font-size: 12px; line-height: 1; white-space: nowrap;
+      }
+      .dpp-hero-entry:hover { background: var(--dsw-alias-bg-layer-2, rgba(0, 0, 0, 0.05)); color: var(--dsw-alias-label-primary, #1f2329); }
+      .dpp-hero-entry[data-open="true"] { border-color: var(--dsw-alias-brand-primary, #2f6fed); color: var(--dsw-alias-brand-primary, #2f6fed); }
+      .dpp-hero-entry:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary, #2f6fed); outline-offset: 1px; }
       .dpp-loading { display: flex; align-items: center; gap: 8px; padding: 28px 0; color: var(--dsw-alias-label-secondary, #646a73); font-size: 12px; }
       .dpp-error { display: flex; flex-direction: column; gap: 10px; padding: 20px 0; font-size: 12px; }
       .dpp-errorText { color: var(--dsw-alias-state-error-primary, #c0392b); line-height: 18px; }
@@ -921,6 +931,35 @@ window.__ModuleLoader__.load({
         }, h(PromptIcon, { size: 16 })))
     }
 
+    /**
+     * New-conversation entry. While a Session has no message yet, the header
+     * renders with its chrome hidden, so the header entry is not mounted; this
+     * one sits in the hero options row under the composer instead.
+     */
+    function HeroEntry(props) {
+      const t = typeof props.t === 'function' ? props.t : (key) => key
+      const state = usePanel()
+      const sessionId = props.sessionId ?? null
+      const open = state.open && state.sessionId === sessionId
+      React.useEffect(() => {
+        if (state.open && state.sessionId !== sessionId) panel.close()
+      }, [state.open, state.sessionId, sessionId])
+      return h(React.Fragment, null,
+        h(Styles),
+        h('button', {
+          type: 'button',
+          className: 'dpp-hero-entry',
+          'data-open': open ? 'true' : 'false',
+          'aria-haspopup': 'dialog',
+          'aria-expanded': open ? 'true' : 'false',
+          title: t('entry.tooltip'),
+          'aria-label': t('entry.label'),
+          onClick: (event) => panel.toggle(sessionId, event.currentTarget),
+        },
+        h(PromptIcon, { size: 14 }),
+        h('span', null, t('entry.label'))))
+    }
+
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
@@ -939,6 +978,14 @@ window.__ModuleLoader__.load({
           label: () => t('entry.label'),
           locale: NS,
         }, HeaderEntry))
+
+        ctx.slots.inject('conversation.hero.options', () => ctx.slots.register({
+          name: 'conversation.hero.options',
+          id: 'project-prompt.hero',
+          order: 20,
+          label: () => t('entry.label'),
+          locale: NS,
+        }, HeroEntry))
 
         ctx.slots.inject('shell.overlay', () => ctx.slots.register({
           name: 'shell.overlay',

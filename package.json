@@ -1,6 +1,6 @@
 {
   "name": "dsh-project-rules",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One standing system prompt per project, editable from any session for every session of the project or only the current one.",
   "type": "module",
   "license": "MIT",
